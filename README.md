@@ -105,6 +105,35 @@ vx9-extractor/
 
 ---
 
+## 🚀 **Execução Fácil - Scripts de Instalação Automática**
+
+Para facilitar a execução do VX-9 Extractor, adicionamos scripts de instalação automática para Windows e Linux:
+
+### 🪟 **Windows:**
+1. Execute o arquivo `setup_and_run_win.ps1` como administrador
+2. O script irá:
+   - Verificar e instalar Python (se necessário)
+   - Verificar e instalar Tesseract OCR (se necessário)
+   - Instalar todas as dependências Python
+   - Iniciar a aplicação conforme sua escolha
+
+### 🐧 **Linux:**
+1. Execute o script `setup_and_run_linux.sh`:
+   ```bash
+   ./setup_and_run_linux.sh
+   ```
+2. O script irá:
+   - Detectar sua distribuição Linux
+   - Instalar Python e Tesseract (se necessário)
+   - Instalar todas as dependências Python
+   - Iniciar a aplicação conforme sua escolha
+
+### 🖥️ **Atalho Desktop (Linux):**
+- Um arquivo `VX-9_Extractor.desktop` está disponível para clique duplo
+- Pode ser necessário permitir execução: `chmod +x VX-9_Extractor.desktop`
+
+---
+
 ## 🩶 **Licença**
 
 Este projeto segue os princípios do Código Sith — ou, mais precisamente, a [MIT License](LICENSE).

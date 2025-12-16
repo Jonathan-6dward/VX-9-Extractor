@@ -3,6 +3,7 @@ Extrator de Texto de Carrosséis
 Ferramenta para extrair texto de imagens usando OCR e baixar mídias de redes sociais.
 """
 
+import asyncio
 import csv
 import pprint
 import re
@@ -155,17 +156,31 @@ class CarouselTextExtractor:
             
             self.root.after(0, lambda: self.download_status_label.config(text="TikTok: Acessando API... (pode levar um momento)"))
 
-            api = TikTokApi()
-            video = api.video(url)
-            
-            video_info = asyncio.run(video.info()) # Call the async method to get the dictionary
+            # Note: The TikTokApi library structure has changed significantly in recent versions
+            # This implementation attempts to run the async code properly
+            async def get_tiktok_data():
+                async with TikTokApi() as api:
+                    # For anonymous browsing
+                    await api.aioclient_session.__aenter__()
+                    video = api.video(url=url)
+                    video_info = await video.info()
+                    await api.aioclient_session.__aexit__(None, None, None)
+                    return video_info
 
-            if 'image_post' not in video_info:
-                raise ValueError("O link não parece ser um carrossel de imagens ou os dados não foram retornados.")
+            # Execute the async code in an event loop
+            import asyncio
+            video_info = asyncio.run(get_tiktok_data())
 
-            image_post_data = video_info['image_post']
-            images = image_post_data.get('images', [])
-            
+            # Check if this is an image post (carousel)
+            if 'imagePost' not in video_info:
+                # Alternative key name check
+                if 'image_post' not in video_info:
+                    raise ValueError("O link não parece ser um carrossel de imagens ou os dados não foram retornados.")
+
+            # Get the images - handling different possible key structures
+            image_post_data = video_info.get('imagePost') or video_info.get('image_post', {})
+            images = image_post_data.get('images') or image_post_data.get('image_urls', [])
+
             if not images:
                 raise ValueError("Nenhuma imagem encontrada no post do carrossel.")
 

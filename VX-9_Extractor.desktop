@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=VX-9 Extractor
+Comment=Executa o VX-9 Extractor com instalação automática
+Exec=gnome-terminal -- bash -c "cd %d && ./setup_and_run_linux.sh; read -p 'Pressione Enter para sair...'"
+Icon=application-x-executable
+Terminal=false
+Categories=Application;Utility;

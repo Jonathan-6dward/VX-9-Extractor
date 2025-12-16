@@ -2,9 +2,11 @@
 import re
 import io
 from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi.responses import JSONResponse
 from PIL import Image
 import pytesseract
 import uvicorn
+from typing import Optional
 
 # Inicializa a aplicação FastAPI
 app = FastAPI(
@@ -12,6 +14,15 @@ app = FastAPI(
     description="Uma API para extrair texto de imagens usando Tesseract OCR.",
     version="1.0.0"
 )
+
+
+@app.exception_handler(Exception)
+async def general_exception_handler(request, exc):
+    """Handler global para exceções não tratadas."""
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Ocorreu um erro inesperado: {str(exc)}"},
+    )
 
 def clean_text(text: str) -> str:
     """
