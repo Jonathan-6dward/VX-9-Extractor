@@ -28,54 +28,87 @@ install_dependencies() {
     case $ID in
         ubuntu|debian|linuxmint|zorin)
             echo "Instalando dependências para Ubuntu/Debian/Zorin..."
+            # Solicita senha sudo antecipadamente para evitar interrupções
             if sudo -v; then
+                # Mantém as credenciais sudo ativas durante a instalação
+                sudo -v
+                (sudo -v; sleep 60; sudo -v) &  # Renova a credencial a cada minuto
+
                 # Atualiza lista de pacotes
+                echo "Atualizando lista de pacotes..."
                 sudo apt update
+
                 # Instala os pacotes necessários
+                echo "Instalando pacotes necessários..."
                 sudo apt install -y python3 python3-pip tesseract-ocr tesseract-ocr-por
+
+                # Mata o processo de renovação de credencial
+                kill %1 2>/dev/null || true
             else
                 echo "ERRO: Permissões sudo necessárias para instalar dependências"
-                echo "Execute o script novamente com as permissões apropriadas"
+                echo "Por favor, execute este script com um usuário que tenha permissões sudo."
                 exit 1
             fi
             ;;
         centos|rhel|fedora)
             echo "Instalando dependências para CentOS/RHEL/Fedora..."
             if sudo -v; then
+                # Mantém as credenciais sudo ativas
+                sudo -v
+                (sudo -v; sleep 60; sudo -v) &  # Renova a credencial a cada minuto
+
                 if [ "$ID" = "fedora" ]; then
                     sudo dnf install -y python3 python3-pip tesseract tesseract-langpack-por
                 else
                     sudo yum install -y python3 python3-pip tesseract tesseract-langpack-por
                 fi
+
+                # Mata o processo de renovação de credencial
+                kill %1 2>/dev/null || true
             else
                 echo "ERRO: Permissões sudo necessárias para instalar dependências"
-                echo "Execute o script novamente com as permissões apropriadas"
+                echo "Por favor, execute este script com um usuário que tenha permissões sudo."
                 exit 1
             fi
             ;;
         arch|manjaro)
             echo "Instalando dependências para Arch/Manjaro..."
             if sudo -v; then
+                # Mantém as credenciais sudo ativas
+                sudo -v
+                (sudo -v; sleep 60; sudo -v) &  # Renova a credencial a cada minuto
+
                 sudo pacman -S --noconfirm python python-pip tesseract tesseract-data-por
+
+                # Mata o processo de renovação de credencial
+                kill %1 2>/dev/null || true
             else
                 echo "ERRO: Permissões sudo necessárias para instalar dependências"
-                echo "Execute o script novamente com as permissões apropriadas"
+                echo "Por favor, execute este script com um usuário que tenha permissões sudo."
                 exit 1
             fi
             ;;
         opensuse*)
             echo "Instalando dependências para openSUSE..."
             if sudo -v; then
+                # Mantém as credenciais sudo ativas
+                sudo -v
+                (sudo -v; sleep 60; sudo -v) &  # Renova a credencial a cada minuto
+
                 sudo zypper install -y python3 python3-pip tesseract-ocr tesseract-ocr-por
+
+                # Mata o processo de renovação de credencial
+                kill %1 2>/dev/null || true
             else
                 echo "ERRO: Permissões sudo necessárias para instalar dependências"
-                echo "Execute o script novamente com as permissões apropriadas"
+                echo "Por favor, execute este script com um usuário que tenha permissões sudo."
                 exit 1
             fi
             ;;
         *)
             echo "Distribuição não suportada automaticamente: $DISTRO"
             echo "Por favor, instale manualmente: python3, python3-pip, tesseract-ocr e pacotes de idioma português"
+            echo "Distribuições suportadas: Ubuntu, Debian, Linux Mint, Zorin OS, CentOS, RHEL, Fedora, Arch, Manjaro, openSUSE"
             read -p "Pressione Enter para continuar ou Ctrl+C para cancelar"
             exit 1
             ;;
