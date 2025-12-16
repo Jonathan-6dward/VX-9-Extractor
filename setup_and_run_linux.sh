@@ -40,7 +40,7 @@ install_dependencies() {
 
                 # Instala os pacotes necessários
                 echo "Instalando pacotes necessários..."
-                sudo apt install -y python3 python3-pip tesseract-ocr tesseract-ocr-por
+                sudo apt install -y python3 python3-pip python3-tk tesseract-ocr tesseract-ocr-por
 
                 # Mata o processo de renovação de credencial
                 kill %1 2>/dev/null || true
