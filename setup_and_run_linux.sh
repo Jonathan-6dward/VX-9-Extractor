@@ -26,8 +26,8 @@ install_dependencies() {
     echo "Distribuição detectada: $DISTRO"
 
     case $ID in
-        ubuntu|debian|linuxmint)
-            echo "Instalando dependências para Ubuntu/Debian..."
+        ubuntu|debian|linuxmint|zorin)
+            echo "Instalando dependências para Ubuntu/Debian/Zorin..."
             if sudo -v; then
                 # Atualiza lista de pacotes
                 sudo apt update
@@ -103,7 +103,7 @@ fi
 # Verifica se o pip está instalado
 if ! command -v pip3 &> /dev/null; then
     echo "pip3 não encontrado. Instalando..."
-    if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
+    if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ] || [ "$ID" = "zorin" ]; then
         if sudo -v; then
             sudo apt install -y python3-pip
         else
