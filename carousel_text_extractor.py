@@ -20,7 +20,9 @@ import instaloader
 import pandas as pd
 import pytesseract
 import requests
-from PIL import Image, ImageTk
+from PIL import Image
+import tkinter as tk
+from tkinter import ImageTk
 from TikTokApi import TikTokApi
 
 
