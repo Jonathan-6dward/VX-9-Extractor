@@ -177,7 +177,7 @@ fi
 # Atualiza pip
 echo "2. Atualizando pip..."
 if command -v pip3 &> /dev/null; then
-    python3 -m pip install --upgrade pip
+    python3 -m pip install --user --break-system-packages --upgrade pip
 else
     echo "AVISO: pip3 não está disponível, pulando atualização"
 fi
@@ -191,11 +191,11 @@ fi
 # Instala dependências do Python
 echo "3. Instalando dependências do Python..."
 if command -v pip3 &> /dev/null; then
-    if pip3 install -r requirements.txt; then
+    if pip3 install --break-system-packages -r requirements.txt; then
         echo "Dependências instaladas com sucesso!"
     else
         echo "Erro ao instalar dependências. Tentando com --user flag..."
-        if pip3 install --user -r requirements.txt; then
+        if pip3 install --user --break-system-packages -r requirements.txt; then
             echo "Dependências instaladas com --user flag!"
             # Adiciona ao PATH se necessário
             export PATH="$HOME/.local/bin:$PATH"
@@ -234,7 +234,7 @@ case $choice in
             echo "Servidor API iniciado em http://127.0.0.1:8000"
         else
             echo "Uvicorn não está instalado. Instalando..."
-            pip3 install --user uvicorn[standard] || pip3 install uvicorn[standard]
+            pip3 install --user --break-system-packages uvicorn[standard] || pip3 install --break-system-packages uvicorn[standard]
             uvicorn api:app --reload &
             echo "Servidor API iniciado em http://127.0.0.1:8000"
         fi
@@ -248,7 +248,7 @@ case $choice in
             uvicorn api:app --reload &
         else
             echo "Uvicorn não está instalado. Instalando..."
-            pip3 install --user uvicorn[standard] || pip3 install uvicorn[standard]
+            pip3 install --user --break-system-packages uvicorn[standard] || pip3 install --break-system-packages uvicorn[standard]
             uvicorn api:app --reload &
         fi
         echo "Ambos iniciados!"
