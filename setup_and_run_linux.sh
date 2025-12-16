@@ -199,6 +199,15 @@ fi
 # Instala dependências do Python
 echo "3. Instalando dependências do Python..."
 if command -v pip3 &> /dev/null; then
+    # Primeiro instalamos/reinstalamos Pillow com funcionalidades completas
+    if pip3 install --break-system-packages --upgrade Pillow; then
+        echo "Pillow atualizado com sucesso!"
+    else
+        echo "Tentando atualizar Pillow com --user flag..."
+        pip3 install --user --break-system-packages --upgrade Pillow
+    fi
+
+    # Depois instalamos as outras dependências
     if pip3 install --break-system-packages -r requirements.txt; then
         echo "Dependências instaladas com sucesso!"
     else
