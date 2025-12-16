@@ -133,6 +133,14 @@ else
     echo "Tesseract encontrado: $(tesseract --version 2>/dev/null | head -n 1 || echo 'Versão não disponível')"
 fi
 
+# Verifica se o tkinter está disponível
+if ! python3 -c "import tkinter" &> /dev/null; then
+    echo "tkinter não encontrado. Instalando dependências do sistema..."
+    install_dependencies
+else
+    echo "tkinter encontrado"
+fi
+
 # Verifica se o pip está instalado
 if ! command -v pip3 &> /dev/null; then
     echo "pip3 não encontrado. Instalando..."
