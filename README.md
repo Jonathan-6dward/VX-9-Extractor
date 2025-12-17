@@ -105,32 +105,115 @@ vx9-extractor/
 
 ---
 
-## 🚀 **Execução Fácil - Scripts de Instalação Automática**
-
-Para facilitar a execução do VX-9 Extractor, adicionamos scripts de instalação automática para Windows e Linux:
+## 🚀 **Execução Simplificada - Instalação Automática**
 
 ### 🪟 **Windows:**
-1. Execute o arquivo `setup_and_run_win.ps1` como administrador
-2. O script irá:
-   - Verificar e instalar Python (se necessário)
-   - Verificar e instalar Tesseract OCR (se necessário)
-   - Instalar todas as dependências Python
-   - Iniciar a aplicação conforme sua escolha
+Execute o script de instalação automática:
+```powershell
+# Executar como administrador
+powershell -ExecutionPolicy Bypass -File "setup_and_run_win.ps1"
+```
 
 ### 🐧 **Linux:**
-1. Execute o script `setup_and_run_linux.sh`:
-   ```bash
-   ./setup_and_run_linux.sh
-   ```
-2. O script irá:
-   - Detectar sua distribuição Linux
-   - Instalar Python e Tesseract (se necessário)
-   - Instalar todas as dependências Python
-   - Iniciar a aplicação conforme sua escolha
+Execute o script de instalação automática:
+```bash
+./setup_and_run_linux.sh
+```
 
-### 🖥️ **Atalho Desktop (Linux):**
-- Um arquivo `VX-9_Extractor.desktop` está disponível para clique duplo
-- Pode ser necessário permitir execução: `chmod +x VX-9_Extractor.desktop`
+### 🖥️ **Atalhos de Execução:**
+- **Linux:** Clique duplo no arquivo `VX-9_Extractor.desktop`
+- **Windows:** Clique duplo no arquivo `VX-9_Extractor.bat`
+
+---
+
+## 🧩 **Modos de Execução Avançados**
+
+### 1. Clone o Repositório
+
+```bash
+git clone https://github.com/Jonathan-6dward/VX-9-Extractor.git
+cd VX-9-Extractor
+```
+
+### 2. Inicie o Núcleo (API Backend)
+
+```bash
+# Instale as dependências
+pip install -r requirements.txt
+
+# Inicie o servidor FastAPI
+uvicorn api:app --reload
+```
+
+🔗 API ativa em: **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
+
+### 3. Ative o Painel de Controle (Frontend React)
+
+```bash
+# Instale dependências do Node.js
+npm install
+
+# Inicie o frontend
+npm run dev
+```
+
+💻 Interface disponível em: **[http://127.0.0.1:5173](http://127.0.0.1:5173)**
+
+### 4. Execute o Módulo Desktop
+
+```bash
+# Via script de inicialização
+./start.sh
+
+# Ou diretamente
+python3 carousel_text_extractor.py
+```
+
+---
+
+## 🧠 **Estrutura do Projeto**
+
+```
+vx9-extractor/
+├── api.py                     # Núcleo FastAPI (módulo OCR)
+├── carousel_text_extractor.py # Aplicação desktop (Tkinter)
+├── setup_and_run_linux.sh     # Script de instalação automática Linux
+├── setup_and_run_win.ps1      # Script de instalação automática Windows
+├── VX-9_Extractor.desktop     # Atalho desktop Linux
+├── VX-9_Extractor.bat         # Atalho Windows
+├── src/                       # Interface Web (React)
+├── index.html                 # Base do frontend
+├── requirements.txt           # Dependências Python
+├── package.json               # Dependências JavaScript
+└── README.md                  # Este arquivo
+```
+
+---
+
+## ✨ **Recursos Adicionais**
+
+### 🛠️ **Recursos do Script de Instalação Automática**
+- **Detecção Automática de Distribuição:** Ubuntu, Debian, CentOS, Fedora, Arch, Manjaro, openSUSE, Zorin OS
+- **Gestão Inteligente de Credenciais:** Mantém sudo ativo durante toda a instalação
+- **Instalação de Dependências Sistema:** Python, pip, Tesseract, tkinter, Pillow completo
+- **Gestão de Pacotes:** Tratamento adequado da política PEP 668 do Ubuntu/Zorin
+- **Escolha de Execução:** Aplicativo desktop, servidor API, ou ambos simultaneamente
+
+### 🌐 **Compatibilidade Aprimorada**
+- **Ubuntu/Debian/Zorin:** Compatibilidade com PEP 668 e gerenciamento de pacotes
+- **Multiplataforma:** Scripts otimizados para Windows e Linux
+- **Virtualização:** Funcionalidades completas do Pillow (ImageTk) garantidas
+- **Segurança:** Gerenciamento adequado de credenciais sudo
+
+## ⚔️ **Protocolo VX-9**
+
+> “Forjado para observar, projetado para compreender.
+> O VX-9 transforma visão em informação.”
+
+**Status:** Ativo
+**Versão:** 1.0.0
+**Codinome:** *Vision Extractor Unit*
+**Desenvolvido por:** [anakyn_1337](https://github.com/Jonathan-6dward)
 
 ---
 
